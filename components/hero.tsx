@@ -16,7 +16,7 @@ export function Hero() {
         >
           <span className="size-1.5 rounded-full bg-accent" />
         </span>
-        <span>يعمل بالكامل داخل متصفحك — صورك لا تُرفع إلى أي خادم</span>
+        <span className="text-pretty">يعمل بالكامل داخل متصفحك — صورك لا تُرفع لأي خادم</span>
       </p>
 
       <h1 className="mt-5 max-w-3xl text-balance font-display text-[2rem] font-extrabold leading-[1.4] sm:text-5xl sm:leading-[1.35] lg:text-6xl lg:leading-[1.3]">

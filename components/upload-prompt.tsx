@@ -32,6 +32,7 @@ export function UploadPrompt({ onPick, isDragging }: UploadPromptProps) {
                 src={DEMO_PHOTO}
                 alt=""
                 fill
+                loading="eager"
                 sizes="(min-width: 640px) 420px, 94vw"
                 className="object-cover blur-[2.5px] brightness-90 contrast-90 saturate-75"
               />

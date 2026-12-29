@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Download, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatBytes } from "@/lib/enhancer/download";
@@ -42,13 +43,22 @@ export function StudioControls({
 }: StudioControlsProps) {
   const selected = getResolution(resolution);
 
-  let statusText = "ارفع صورة للبدء.";
+  let status: ReactNode = "ارفع صورة للبدء.";
   if (result && sourceSize) {
-    statusText = `جاهزة: ${result.width} × ${result.height} · ${formatBytes(result.blob.size)}`;
+    status = (
+      <>
+        جاهزة:{" "}
+        <span dir="ltr" className="font-semibold text-foreground">
+          {result.width} × {result.height}
+        </span>
+        {" · "}
+        {formatBytes(result.blob.size)}
+      </>
+    );
   } else if (processing) {
-    statusText = "جاري التحسين…";
+    status = "جاري التحسين…";
   } else if (sourceSize) {
-    statusText = "اضبط الإعدادات ثم نزّل الصورة.";
+    status = "اضبط الإعدادات ثم نزّل الصورة.";
   }
 
   const downloadDisabled = !result || processing;
@@ -187,7 +197,7 @@ export function StudioControls({
         aria-live="polite"
         className="mt-5 border-t border-border pt-4 text-sm tabular-nums text-muted"
       >
-        {statusText}
+        {status}
       </p>
     </div>
   );

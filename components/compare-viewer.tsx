@@ -96,12 +96,22 @@ export function CompareViewer({
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-sm text-stage-foreground/70">
         <span className="tabular-nums">
-          قبل: {beforeSize.width}×{beforeSize.height}
+          قبل:{" "}
+          <span dir="ltr">
+            {beforeSize.width}×{beforeSize.height}
+          </span>
         </span>
         <span className="tabular-nums text-stage-foreground">
-          {afterSize
-            ? `بعد: ${afterSize.width}×${afterSize.height}`
-            : "جاري التحسين…"}
+          {afterSize ? (
+            <>
+              بعد:{" "}
+              <span dir="ltr">
+                {afterSize.width}×{afterSize.height}
+              </span>
+            </>
+          ) : (
+            "جاري التحسين…"
+          )}
         </span>
       </div>
     </div>

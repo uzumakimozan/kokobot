@@ -32,7 +32,11 @@ vec4 cubicWeights(float t) {
   );
 }
 
-// Catmull-Rom reconstruction evaluated as four bilinear taps.
+vec4 texelAt(vec2 cell) {
+  return texture2D(uImage, (cell + 0.5) / uSourceSize);
+}
+
+// Catmull-Rom reconstruction: 4x4 texel taps with negative outer lobes.
 vec4 sampleSource(vec2 uv) {
   vec2 pos = uv * uSourceSize - 0.5;
   vec2 cell = floor(pos);
@@ -41,29 +45,24 @@ vec4 sampleSource(vec2 uv) {
   vec4 wx = cubicWeights(f.x);
   vec4 wy = cubicWeights(f.y);
 
-  float wLeft = wx.x + wx.y;
-  float wRight = wx.z + wx.w;
-  float wTop = wy.x + wy.y;
-  float wBottom = wy.z + wy.w;
+  vec4 row0 = wx.x * texelAt(cell + vec2(-1.0, -1.0))
+            + wx.y * texelAt(cell + vec2( 0.0, -1.0))
+            + wx.z * texelAt(cell + vec2( 1.0, -1.0))
+            + wx.w * texelAt(cell + vec2( 2.0, -1.0));
+  vec4 row1 = wx.x * texelAt(cell + vec2(-1.0, 0.0))
+            + wx.y * texelAt(cell + vec2( 0.0, 0.0))
+            + wx.z * texelAt(cell + vec2( 1.0, 0.0))
+            + wx.w * texelAt(cell + vec2( 2.0, 0.0));
+  vec4 row2 = wx.x * texelAt(cell + vec2(-1.0, 1.0))
+            + wx.y * texelAt(cell + vec2( 0.0, 1.0))
+            + wx.z * texelAt(cell + vec2( 1.0, 1.0))
+            + wx.w * texelAt(cell + vec2( 2.0, 1.0));
+  vec4 row3 = wx.x * texelAt(cell + vec2(-1.0, 2.0))
+            + wx.y * texelAt(cell + vec2( 0.0, 2.0))
+            + wx.z * texelAt(cell + vec2( 1.0, 2.0))
+            + wx.w * texelAt(cell + vec2( 2.0, 2.0));
 
-  float fracLeft = wLeft > 1e-4 ? wx.y / wLeft : 0.0;
-  float fracRight = wRight > 1e-4 ? wx.w / wRight : 0.0;
-  float fracTop = wTop > 1e-4 ? wy.y / wTop : 0.0;
-  float fracBottom = wBottom > 1e-4 ? wy.w / wBottom : 0.0;
-
-  float xA = (cell.x - 1.0 + fracLeft + 0.5) / uSourceSize.x;
-  float xB = (cell.x + 1.0 + fracRight + 0.5) / uSourceSize.x;
-  float yA = (cell.y - 1.0 + fracTop + 0.5) / uSourceSize.y;
-  float yB = (cell.y + 1.0 + fracBottom + 0.5) / uSourceSize.y;
-
-  vec4 cAA = texture2D(uImage, vec2(xA, yA));
-  vec4 cBA = texture2D(uImage, vec2(xB, yA));
-  vec4 cAB = texture2D(uImage, vec2(xA, yB));
-  vec4 cBB = texture2D(uImage, vec2(xB, yB));
-
-  vec4 rowA = wLeft * cAA + wRight * cBA;
-  vec4 rowB = wLeft * cAB + wRight * cBB;
-  return wTop * rowA + wBottom * rowB;
+  return wy.x * row0 + wy.y * row1 + wy.z * row2 + wy.w * row3;
 }
 
 vec3 grade(vec3 color) {
@@ -78,14 +77,16 @@ vec3 grade(vec3 color) {
 }
 
 void main() {
-  vec4 base = sampleSource(vUv);
+  // Texture row 0 holds the image's top row, while vUv.y = 0 is the canvas bottom.
+  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+  vec4 base = sampleSource(uv);
   vec3 color = grade(base.rgb);
 
   vec2 texel = 1.0 / uSourceSize;
-  vec3 blur = grade(texture2D(uImage, vUv + vec2(texel.x, 0.0)).rgb)
-            + grade(texture2D(uImage, vUv - vec2(texel.x, 0.0)).rgb)
-            + grade(texture2D(uImage, vUv + vec2(0.0, texel.y)).rgb)
-            + grade(texture2D(uImage, vUv - vec2(0.0, texel.y)).rgb);
+  vec3 blur = grade(texture2D(uImage, uv + vec2(texel.x, 0.0)).rgb)
+            + grade(texture2D(uImage, uv - vec2(texel.x, 0.0)).rgb)
+            + grade(texture2D(uImage, uv + vec2(0.0, texel.y)).rgb)
+            + grade(texture2D(uImage, uv - vec2(0.0, texel.y)).rgb);
   blur *= 0.25;
 
   vec3 sharpened = clamp(color + (color - blur) * uSharpen, 0.0, 1.0);
@@ -160,7 +161,6 @@ export class WebGLEnhancer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
 
     const names: UniformName[] = [
       "uImage",

@@ -23,7 +23,7 @@ export function CompareViewer({
     <div className="px-3 pb-3 pt-14 sm:px-4 sm:pb-4 sm:pt-16">
       <div
         dir="ltr"
-        className="relative mx-auto w-fit max-w-full select-none overflow-hidden rounded-xl"
+        className="relative mx-auto w-fit max-w-full select-none overflow-hidden rounded-2xl ring-1 ring-stage-foreground/15 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-accent"
       >
         {afterUrl ? (
           <>
@@ -52,9 +52,9 @@ export function CompareViewer({
               className="pointer-events-none absolute inset-y-0"
               style={{ left: `${split}%` }}
             >
-              <div className="absolute inset-y-0 -left-px w-0.5 bg-background" />
-              <div className="absolute left-0 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-background text-foreground shadow-lg">
-                <ChevronsLeftRight className="h-5 w-5" />
+              <div className="absolute inset-y-0 -left-px w-0.5 bg-stage-foreground/90" />
+              <div className="absolute left-0 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-accent-foreground shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-1 ring-stage-foreground/30">
+                <ChevronsLeftRight className="size-5" />
               </div>
             </div>
 
@@ -72,13 +72,13 @@ export function CompareViewer({
 
             <span
               dir="rtl"
-              className="pointer-events-none absolute left-3 top-3 rounded-full bg-stage/80 px-3 py-1 text-sm font-medium text-stage-foreground backdrop-blur-sm"
+              className="pointer-events-none absolute left-3 top-3 rounded-full bg-foreground/75 px-2.5 py-1 text-xs font-semibold text-stage-foreground backdrop-blur-sm"
             >
               قبل
             </span>
             <span
               dir="rtl"
-              className="pointer-events-none absolute right-3 top-3 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground"
+              className="pointer-events-none absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground"
             >
               بعد
             </span>
@@ -94,10 +94,10 @@ export function CompareViewer({
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-sm text-stage-foreground/70">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-sm text-stage-foreground/60">
         <span className="tabular-nums">
           قبل:{" "}
-          <span dir="ltr">
+          <span dir="ltr" className="text-stage-foreground/90">
             {beforeSize.width}×{beforeSize.height}
           </span>
         </span>
@@ -105,7 +105,7 @@ export function CompareViewer({
           {afterSize ? (
             <>
               بعد:{" "}
-              <span dir="ltr">
+              <span dir="ltr" className="font-semibold">
                 {afterSize.width}×{afterSize.height}
               </span>
             </>

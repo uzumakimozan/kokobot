@@ -9,7 +9,7 @@ import {
   type ChangeEvent,
   type DragEvent,
 } from "react";
-import { LoaderCircle, RefreshCw } from "lucide-react";
+import { AlertCircle, LoaderCircle, RefreshCw } from "lucide-react";
 import { CompareViewer } from "@/components/compare-viewer";
 import { StudioControls } from "@/components/studio-controls";
 import { UploadPrompt } from "@/components/upload-prompt";
@@ -231,7 +231,7 @@ export function EnhancerStudio() {
   const busy = phase === "loading" || phase === "processing";
 
   return (
-    <section id="studio" aria-label="معمل تحسين الصور" className="scroll-mt-6">
+    <section id="studio" aria-label="معمل تحسين الصور" className="scroll-mt-24">
       <input
         ref={inputRef}
         type="file"
@@ -242,14 +242,15 @@ export function EnhancerStudio() {
         onChange={handleInputChange}
       />
 
-      <div className="rounded-[28px] border border-border bg-card p-2 shadow-[0_30px_70px_-40px_rgba(21,23,26,0.4)] sm:p-3">
+      <div className="rounded-[2rem] border border-border bg-card p-2 shadow-[0_36px_80px_-60px_rgba(16,19,18,0.55)] sm:p-2.5">
         <div
           onDragOver={handleDragOver}
           onDragEnter={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
+          aria-busy={busy}
           className={cn(
-            "relative overflow-hidden rounded-[20px] bg-stage",
+            "stage-grid relative overflow-hidden rounded-[1.5rem] bg-stage text-stage-foreground",
             isDragging && "ring-2 ring-inset ring-accent",
           )}
         >
@@ -269,9 +270,9 @@ export function EnhancerStudio() {
               type="button"
               onClick={openFileDialog}
               disabled={phase === "loading"}
-              className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-stage/80 px-3.5 py-2 text-sm font-medium text-stage-foreground backdrop-blur-sm transition hover:bg-card/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+              className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-stage-foreground/15 bg-stage-foreground/10 px-3.5 py-2 text-sm font-medium text-stage-foreground backdrop-blur-sm transition duration-150 ease-snap hover:bg-stage-foreground/20 active:scale-[0.98] focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
             >
-              <RefreshCw className="h-4 w-4" aria-hidden />
+              <RefreshCw className="size-4" aria-hidden />
               تغيير الصورة
             </button>
           )}
@@ -280,9 +281,9 @@ export function EnhancerStudio() {
             <div
               role="status"
               aria-live="polite"
-              className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-stage/70 backdrop-blur-[2px]"
+              className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-foreground/70 backdrop-blur-sm"
             >
-              <LoaderCircle className="h-8 w-8 animate-spin text-accent" aria-hidden />
+              <LoaderCircle className="size-7 animate-spin text-stage-foreground" aria-hidden />
               <p className="text-sm font-medium text-stage-foreground">
                 {phase === "loading" ? "جاري قراءة الصورة…" : "جاري تحسين الصورة…"}
               </p>
@@ -309,8 +310,9 @@ export function EnhancerStudio() {
       {error && (
         <p
           role="alert"
-          className="mt-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium text-accent"
+          className="mt-3 flex items-start gap-2.5 rounded-2xl border border-accent/30 bg-card px-4 py-3 text-sm font-medium leading-6 text-accent"
         >
+          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
           {error}
         </p>
       )}

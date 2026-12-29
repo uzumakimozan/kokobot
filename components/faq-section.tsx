@@ -30,25 +30,35 @@ const QUESTIONS = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="mt-16 scroll-mt-6 sm:mt-24">
-      <h2 className="text-balance font-display text-2xl font-extrabold sm:text-3xl">
-        أسئلة شائعة
-      </h2>
-      <div className="mt-6 max-w-3xl">
-        {QUESTIONS.map((item) => (
-          <details key={item.question} className="group border-b border-border py-4 first:border-t">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-              {item.question}
-              <Plus
-                className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-45"
-                aria-hidden
-              />
-            </summary>
-            <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-muted">
-              {item.answer}
-            </p>
-          </details>
-        ))}
+    <section id="faq" className="reveal mt-20 scroll-mt-24 sm:mt-28">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.6fr)] lg:gap-14">
+        <div>
+          <h2 className="text-balance font-display text-2xl font-extrabold sm:text-3xl">
+            أسئلة شائعة
+          </h2>
+          <p className="mt-3 max-w-xs text-pretty text-sm leading-6 text-muted">
+            كل ما تحتاج معرفته قبل تحسين أول صورة.
+          </p>
+        </div>
+
+        <div className="border-t border-border">
+          {QUESTIONS.map((item) => (
+            <details key={item.question} className="group border-b border-border">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-base font-semibold leading-7 transition-colors duration-150 ease-snap hover:text-accent focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <span
+                  aria-hidden
+                  className="grid size-7 shrink-0 place-items-center rounded-full border border-border text-muted transition duration-200 ease-snap group-open:rotate-45 group-open:border-accent group-open:text-accent"
+                >
+                  <Plus className="size-4" />
+                </span>
+              </summary>
+              <p className="max-w-2xl pb-5 pe-10 text-pretty text-sm leading-7 text-muted">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,42 +1,51 @@
+import { ArrowLeft } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
+
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6 sm:py-6">
-      <a
-        href="#studio"
-        className="inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-      >
-        <span
-          aria-hidden
-          className="grid h-8 w-8 place-items-center rounded-[10px] bg-foreground"
-        >
-          <span className="h-3 w-3 rounded-[3px] bg-accent" />
-        </span>
-        <span className="font-display text-2xl font-extrabold leading-none">كوكو</span>
-        <span className="rounded-full border border-border px-2 py-0.5 text-sm font-semibold text-muted">
-          4K
-        </span>
-      </a>
-
-      <nav aria-label="التنقل الرئيسي" className="flex items-center gap-5">
-        <a
-          href="#how"
-          className="hidden rounded-lg text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:inline"
-        >
-          كيف يعمل
-        </a>
-        <a
-          href="#faq"
-          className="hidden rounded-lg text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:inline"
-        >
-          الأسئلة
-        </a>
+    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href="#studio"
-          className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          ابدأ الآن
+          <BrandMark />
+          <span className="font-display text-xl font-extrabold leading-none">كوكو</span>
+          <span
+            dir="ltr"
+            className="rounded-md border border-border bg-card px-1.5 py-0.5 text-[11px] font-semibold leading-none tracking-wider text-muted"
+          >
+            4K
+          </span>
         </a>
-      </nav>
+
+        <nav aria-label="التنقل الرئيسي" className="flex items-center gap-1 sm:gap-3">
+          <a
+            href="#how"
+            className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 ease-snap hover:text-foreground sm:inline-block"
+          >
+            كيف يعمل
+          </a>
+          <a
+            href="#faq"
+            className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 ease-snap hover:text-foreground sm:inline-block"
+          >
+            الأسئلة
+          </a>
+          <a
+            href="#studio"
+            className="group inline-flex items-center gap-2 rounded-full bg-foreground py-1.5 pe-1.5 ps-4 text-sm font-semibold text-background transition-colors duration-150 ease-snap hover:bg-foreground/90 active:scale-[0.98]"
+          >
+            ابدأ الآن
+            <span
+              aria-hidden
+              className="grid size-7 place-items-center rounded-full bg-accent text-accent-foreground transition-transform duration-200 ease-snap group-hover:-translate-x-0.5"
+            >
+              <ArrowLeft className="size-4" />
+            </span>
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

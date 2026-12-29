@@ -1,6 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import {
+  useRef,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Download, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatBytes } from "@/lib/enhancer/download";
@@ -11,6 +16,9 @@ const FORMATS: Array<{ id: OutputFormat; label: string; hint: string }> = [
   { id: "jpeg", label: "JPG", hint: "حجم أصغر" },
   { id: "png", label: "PNG", hint: "بدون فقدان" },
 ];
+
+const RESOLUTION_IDS: ResolutionId[] = RESOLUTIONS.map((preset) => preset.id);
+const FORMAT_IDS: OutputFormat[] = FORMATS.map((item) => item.id);
 
 interface StudioControlsProps {
   resolution: ResolutionId;
@@ -27,6 +35,32 @@ interface StudioControlsProps {
   onShare: () => void;
 }
 
+function handleRadioKeys<T extends string>(
+  event: KeyboardEvent<HTMLButtonElement>,
+  ids: readonly T[],
+  current: T,
+  onSelect: (id: T) => void,
+  focus: (id: T) => void,
+) {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+    return;
+  }
+  event.preventDefault();
+  const index = ids.indexOf(current);
+  // The page is RTL: "left" walks forward through the DOM order, "right" backward.
+  const forward = event.key === "ArrowLeft" || event.key === "ArrowDown";
+  const next = ids[(index + (forward ? 1 : -1) + ids.length) % ids.length];
+  onSelect(next);
+  focus(next);
+}
+
+function segmentClass(active: boolean) {
+  return cn(
+    "flex flex-col items-center justify-center rounded-xl px-2 py-2.5 text-sm leading-tight transition-colors duration-150 ease-snap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    active ? "bg-foreground text-background" : "text-muted hover:bg-card hover:text-foreground",
+  );
+}
+
 export function StudioControls({
   resolution,
   onResolutionChange,
@@ -41,6 +75,8 @@ export function StudioControls({
   onDownload,
   onShare,
 }: StudioControlsProps) {
+  const resolutionRefs = useRef<Partial<Record<ResolutionId, HTMLButtonElement | null>>>({});
+  const formatRefs = useRef<Partial<Record<OutputFormat, HTMLButtonElement | null>>>({});
   const selected = getResolution(resolution);
 
   let status: ReactNode = "ارفع صورة للبدء.";
@@ -62,9 +98,10 @@ export function StudioControls({
   }
 
   const downloadDisabled = !result || processing;
+  const ledLit = Boolean(result) || processing;
 
   return (
-    <div className="p-4 pt-5 sm:p-6 sm:pt-6">
+    <div className="p-4 pt-5 sm:p-6">
       <div className="grid gap-6 md:grid-cols-12 md:gap-8">
         <div className="flex flex-col gap-5 md:col-span-7">
           <div>
@@ -81,21 +118,29 @@ export function StudioControls({
                 return (
                   <button
                     key={preset.id}
+                    ref={(node) => {
+                      resolutionRefs.current[preset.id] = node;
+                    }}
                     type="button"
                     role="radio"
                     aria-checked={active}
+                    tabIndex={active ? 0 : -1}
                     onClick={() => onResolutionChange(preset.id)}
-                    className={cn(
-                      "flex flex-col items-center rounded-xl px-2 py-2.5 text-sm leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                      active
-                        ? "bg-foreground text-background shadow-sm"
-                        : "text-muted hover:bg-card hover:text-foreground",
-                    )}
+                    onKeyDown={(event) =>
+                      handleRadioKeys(
+                        event,
+                        RESOLUTION_IDS,
+                        resolution,
+                        onResolutionChange,
+                        (id) => resolutionRefs.current[id]?.focus(),
+                      )
+                    }
+                    className={segmentClass(active)}
                   >
-                    <span className="font-display text-base font-bold">{preset.label}</span>
-                    <span className={cn("tabular-nums", active ? "opacity-80" : "opacity-75")}>
-                      {preset.longSide} بكسل
+                    <span className="font-display text-base font-bold" dir="ltr">
+                      {preset.label}
                     </span>
+                    <span className="tabular-nums opacity-80">{preset.longSide} بكسل</span>
                   </button>
                 );
               })}
@@ -103,13 +148,13 @@ export function StudioControls({
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between gap-4">
+            <div className="mb-1 flex items-center justify-between gap-4">
               <label htmlFor="strength" className="text-sm font-semibold text-muted">
                 قوة التحسين
               </label>
               <output
                 htmlFor="strength"
-                className="text-sm font-semibold tabular-nums text-foreground"
+                className="rounded-md bg-background px-2 py-0.5 text-sm font-semibold tabular-nums text-foreground"
               >
                 {strength}%
               </output>
@@ -121,11 +166,11 @@ export function StudioControls({
               max={100}
               step={5}
               value={strength}
-              dir="ltr"
               onChange={(event) => onStrengthChange(Number(event.target.value))}
-              className="h-2 w-full cursor-pointer accent-accent"
+              className="range"
+              style={{ "--fill": `${strength}%` } as CSSProperties}
             />
-            <div className="mt-1 flex justify-between text-sm text-muted">
+            <div className="flex justify-between text-sm text-muted">
               <span>طبيعي</span>
               <span>قوي</span>
             </div>
@@ -147,19 +192,29 @@ export function StudioControls({
                 return (
                   <button
                     key={item.id}
+                    ref={(node) => {
+                      formatRefs.current[item.id] = node;
+                    }}
                     type="button"
                     role="radio"
                     aria-checked={active}
+                    tabIndex={active ? 0 : -1}
                     onClick={() => onFormatChange(item.id)}
-                    className={cn(
-                      "flex flex-col items-center rounded-xl px-2 py-2.5 text-sm leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                      active
-                        ? "bg-foreground text-background shadow-sm"
-                        : "text-muted hover:bg-card hover:text-foreground",
-                    )}
+                    onKeyDown={(event) =>
+                      handleRadioKeys(
+                        event,
+                        FORMAT_IDS,
+                        format,
+                        onFormatChange,
+                        (id) => formatRefs.current[id]?.focus(),
+                      )
+                    }
+                    className={segmentClass(active)}
                   >
-                    <span className="font-display text-base font-bold">{item.label}</span>
-                    <span className={cn(active ? "opacity-80" : "opacity-75")}>{item.hint}</span>
+                    <span className="font-display text-base font-bold" dir="ltr">
+                      {item.label}
+                    </span>
+                    <span className="opacity-80">{item.hint}</span>
                   </button>
                 );
               })}
@@ -171,9 +226,9 @@ export function StudioControls({
               type="button"
               onClick={onDownload}
               disabled={downloadDisabled}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100 disabled:active:scale-100"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground transition duration-150 ease-snap hover:brightness-95 active:scale-[0.985] focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:brightness-100 disabled:active:scale-100"
             >
-              <Download className="h-5 w-5" aria-hidden />
+              <Download className="size-5" aria-hidden />
               {result ? `تنزيل بدقة ${selected.label}` : "تنزيل الصورة"}
             </button>
 
@@ -182,9 +237,9 @@ export function StudioControls({
                 type="button"
                 onClick={onShare}
                 disabled={downloadDisabled}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground transition hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground transition-colors duration-150 ease-snap hover:bg-background active:scale-[0.985] focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-35 disabled:active:scale-100"
               >
-                <Share2 className="h-4 w-4" aria-hidden />
+                <Share2 className="size-4" aria-hidden />
                 مشاركة أو حفظ في الصور
               </button>
             )}
@@ -195,9 +250,13 @@ export function StudioControls({
       <p
         role="status"
         aria-live="polite"
-        className="mt-5 border-t border-border pt-4 text-sm tabular-nums text-muted"
+        className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-border pt-4 text-sm tabular-nums text-muted"
       >
-        {status}
+        <span
+          aria-hidden
+          className={cn("size-2 shrink-0 rounded-full", ledLit ? "bg-accent" : "bg-border")}
+        />
+        <span>{status}</span>
       </p>
     </div>
   );

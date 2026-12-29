@@ -1,4 +1,5 @@
 import { Download, ImageUp, Sparkles } from "lucide-react";
+import { cn } from "@/lib/cn";
 
 const STEPS = [
   {
@@ -23,23 +24,32 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="mt-16 scroll-mt-6 sm:mt-24">
+    <section id="how" className="reveal mt-20 scroll-mt-24 sm:mt-28">
       <h2 className="text-balance font-display text-2xl font-extrabold sm:text-3xl">
         كيف يعمل كوكو؟
       </h2>
-      <ol className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
-        {STEPS.map((step) => (
-          <li key={step.title} className="rounded-2xl border border-border bg-card p-5">
-            <div className="flex items-center justify-between">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-background text-foreground">
-                <step.icon className="h-5 w-5" aria-hidden />
+
+      <ol className="mt-6 grid overflow-hidden rounded-3xl border border-border bg-card sm:grid-cols-3">
+        {STEPS.map((step, index) => (
+          <li
+            key={step.title}
+            className={cn(
+              "p-6 sm:p-7",
+              index > 0 && "border-t border-border sm:border-t-0 sm:border-s",
+            )}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <span className="grid size-11 place-items-center rounded-xl bg-foreground text-stage-foreground">
+                <step.icon className="size-5" aria-hidden />
               </span>
-              <span className="font-display text-lg font-bold text-accent">
+              <span aria-hidden className="font-display text-lg font-bold text-accent">
                 {step.number}
               </span>
             </div>
-            <h3 className="mt-4 font-display text-lg font-bold">{step.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.body}</p>
+            <h3 className="mt-5 font-display text-lg font-bold leading-snug">
+              {step.title}
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-muted">{step.body}</p>
           </li>
         ))}
       </ol>

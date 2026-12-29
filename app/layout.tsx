@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Tajawal } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Noto_Kufi_Arabic } from "next/font/google";
 import "./globals.css";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-arabic",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-arabic",
   display: "swap",
 });
 
-const tajawal = Tajawal({
+const notoKufi = Noto_Kufi_Arabic({
   subsets: ["arabic"],
-  weight: ["500", "700", "800"],
-  variable: "--font-tajawal",
+  weight: ["600", "700", "800"],
+  variable: "--font-noto-kufi",
   display: "swap",
 });
 
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141519",
+  themeColor: "#eff1ec",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="ar"
       dir="rtl"
-      className={`${plexArabic.variable} ${tajawal.variable} h-full bg-background antialiased`}
+      className={`${plexArabic.variable} ${notoKufi.variable} h-full bg-background antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         {children}

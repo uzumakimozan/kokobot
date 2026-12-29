@@ -30,7 +30,7 @@ const QUESTIONS = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="reveal mt-20 scroll-mt-24 sm:mt-28">
+    <section id="faq" className="mt-20 scroll-mt-24 sm:mt-28">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.6fr)] lg:gap-14">
         <div>
           <h2 className="text-balance font-display text-2xl font-extrabold sm:text-3xl">

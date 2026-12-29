@@ -24,7 +24,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="reveal mt-20 scroll-mt-24 sm:mt-28">
+    <section id="how" className="mt-20 scroll-mt-24 sm:mt-28">
       <h2 className="text-balance font-display text-2xl font-extrabold sm:text-3xl">
         كيف يعمل كوكو؟
       </h2>

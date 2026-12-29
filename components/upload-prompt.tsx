@@ -20,6 +20,7 @@ export function UploadPrompt({ onPick, isDragging }: UploadPromptProps) {
             src={DEMO_PHOTO}
             alt="مثال توضيحي: آلة تصوير قديمة على قماش كتان بجانب كوب خزفي وأغصان نبات — النصف الأيسر أقل وضوحًا والنصف الأيمن حاد التفاصيل"
             fill
+            preload
             loading="eager"
             fetchPriority="high"
             sizes="(min-width: 640px) 420px, 94vw"

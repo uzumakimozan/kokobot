@@ -51,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="ar"
       dir="rtl"
+      data-scroll-behavior="smooth"
       className={`${plexArabic.variable} ${notoKufi.variable} h-full bg-background antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">

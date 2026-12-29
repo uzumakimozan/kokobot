@@ -1,4 +1,5 @@
-import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, KeyRound } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 
 export function SiteHeader() {
@@ -32,6 +33,15 @@ export function SiteHeader() {
           >
             الأسئلة
           </a>
+          <Link
+            href="/owner"
+            aria-label="For Owner"
+            title="For Owner"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1.5 text-sm font-semibold text-foreground transition-colors duration-150 ease-snap hover:border-accent hover:text-accent active:scale-[0.98]"
+          >
+            <KeyRound className="size-4 text-accent" aria-hidden />
+            <span className="hidden sm:inline">For Owner</span>
+          </Link>
           <a
             href="#studio"
             className="group inline-flex items-center gap-2 rounded-full bg-foreground py-1.5 pe-1.5 ps-4 text-sm font-semibold text-background transition-colors duration-150 ease-snap hover:bg-foreground/90 active:scale-[0.98]"

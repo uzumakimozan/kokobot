@@ -39,6 +39,7 @@
   --color-owner-line: var(--owner-line);
   --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-noto-kufi), var(--font-plex-arabic), ui-sans-serif, sans-serif;
+  --font-decor: var(--font-noto-math), var(--font-noto-decor), ui-sans-serif, sans-serif;
   --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -86,6 +87,12 @@ body {
 
 .owner-rise {
   animation: owner-rise 560ms var(--ease-snap) both;
+}
+
+.owner-glow {
+  text-shadow:
+    0 0 28px color-mix(in srgb, var(--owner-red) 55%, transparent),
+    0 1px 0 rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

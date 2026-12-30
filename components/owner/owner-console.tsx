@@ -125,8 +125,21 @@ export function OwnerConsole() {
             style={{ animationDelay: "80ms" }}
           >
             <span className="block text-owner-red">good evening</span>{" "}
-            <span className="block text-balance text-owner-fg">
-              poppy husband/nada lover
+            <span
+              dir="ltr"
+              className="owner-glow mt-3 block text-right font-decor text-[1.9rem] font-normal leading-[1.3] tracking-normal text-owner-fg sm:mt-4 sm:text-[2.7rem] sm:leading-[1.2]"
+            >
+              <span className="sr-only">poppy husband/nada lover</span>
+              <span aria-hidden="true" className="text-balance">
+                <span className="inline-block whitespace-nowrap">
+                  <span className="text-owner-red">❦</span> 𝓹𝓸𝓹𝓹𝔂 𝓱𝓾𝓼𝓫𝓪𝓷𝓭
+                  <span className="mx-1 text-owner-red">/</span>
+                </span>{" "}
+                <span className="inline-block whitespace-nowrap">
+                  𝓷𝓪𝓭𝓪 𝓵𝓸𝓿𝓮𝓻{" "}
+                  <span className="text-owner-red">❦</span>
+                </span>
+              </span>
             </span>
           </h1>
 

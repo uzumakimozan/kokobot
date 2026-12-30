@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  IBM_Plex_Sans_Arabic,
-  Noto_Kufi_Arabic,
-  Noto_Sans_Math,
-  Noto_Sans_Symbols_2,
-} from "next/font/google";
+import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
@@ -14,24 +9,10 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-const notoKufi = Noto_Kufi_Arabic({
-  subsets: ["arabic"],
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
   weight: ["600", "700", "800"],
-  variable: "--font-noto-kufi",
-  display: "swap",
-});
-
-// Fancy script letters for the owner greeting, plus floral ornaments.
-const notoMath = Noto_Sans_Math({
-  weight: "400",
-  variable: "--font-noto-math",
-  display: "swap",
-});
-
-const notoDecor = Noto_Sans_Symbols_2({
-  subsets: ["symbols"],
-  weight: "400",
-  variable: "--font-noto-decor",
+  variable: "--font-cairo",
   display: "swap",
 });
 
@@ -71,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="ar"
       dir="rtl"
       data-scroll-behavior="smooth"
-      className={`${plexArabic.variable} ${notoKufi.variable} ${notoMath.variable} ${notoDecor.variable} h-full bg-background antialiased`}
+      className={`${plexArabic.variable} ${cairo.variable} h-full bg-background antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         {children}

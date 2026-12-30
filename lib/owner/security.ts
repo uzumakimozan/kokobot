@@ -6,13 +6,19 @@ const SESSION_TTL_MS = 1000 * 60 * 60 * 12;
 export const OWNER_SESSION_MAX_AGE_SECONDS = SESSION_TTL_MS / 1000;
 
 // Owner-requested default; set OWNER_PASSWORD in the project env to change it.
-const DEFAULT_OWNER_PASSWORD = "nada2011";
+const DEFAULT_OWNER_PASSWORD = "I love nada";
 
 const API_KEY_PREFIX = "kk_";
-const API_KEY_PAYLOAD = { v: 1, scope: "bot:enhance", owner: "nada" } as const;
+// Bump v to rotate every issued API key.
+const API_KEY_PAYLOAD = { v: 2, scope: "bot:enhance", owner: "nada" } as const;
 
 function ownerPassword(): string {
   return process.env.OWNER_PASSWORD?.trim() || DEFAULT_OWNER_PASSWORD;
+}
+
+// The password is a spoken phrase, so accept any capitalization or extra spacing.
+function normalizePassword(value: string): string {
+  return value.trim().replace(/\s+/g, " ").toLowerCase();
 }
 
 function signingKey(): Buffer {
@@ -34,7 +40,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function verifyOwnerPassword(input: string): boolean {
-  return safeEqual(input, ownerPassword());
+  return safeEqual(normalizePassword(input), normalizePassword(ownerPassword()));
 }
 
 export function createSessionToken(now = Date.now()): string {
